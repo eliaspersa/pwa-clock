@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO y descripción de la aplicación -->
+  <meta name="description" content="Reloj PWA – Muestra la hora actual del sistema y se actualiza cada segundo." />
+  <meta name="theme-color" content="#4a9eff" />
+
+  <!-- Título de la pestaña -->
+  <title>Reloj PWA</title>
+
+  <!-- Enlace al manifiesto de la PWA (permite instalación en dispositivos) -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Icono de la aplicación -->
+  <link rel="icon" type="image/png" href="icon.png" />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================================================
+       Contenedor principal de la aplicación
+  ==================================================== -->
+  <main class="contenedor" role="main">
+
+    <!-- Encabezado con icono y nombre de la app -->
+    <header class="encabezado">
+      <img src="icon.png" alt="Icono de Reloj PWA" width="80" height="80" />
+      <p class="titulo-app">Reloj PWA</p>
+    </header>
+
+    <!-- Tarjeta que muestra la hora y la fecha -->
+    <section class="tarjeta-reloj" aria-label="Hora actual">
+
+      <!-- Hora en formato HH:MM:SS, actualizada por app.js -->
+      <time id="hora" aria-live="polite" datetime="">--:--:--</time>
+
+      <!-- Línea separadora decorativa -->
+      <div class="separador" aria-hidden="true"></div>
+
+      <!-- Fecha en formato largo en español -->
+      <p id="fecha" aria-live="polite">Cargando fecha...</p>
+
+    </section>
+
+    <!-- Indicador visual de actualización en tiempo real -->
+    <div class="indicador-vivo" aria-label="Actualización en vivo">
+      <span class="punto-vivo" aria-hidden="true"></span>
+      <span>Actualización en tiempo real</span>
+    </div>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <p>Desarrollo Móvil &mdash; Actividad 3</p>
+  </footer>
+
+  <!-- Script principal: actualización de la hora y registro del Service Worker -->
+  <script src="app.js"></script>
+
+</body>
+</html>
